@@ -1,0 +1,49 @@
+﻿@*@model EmployeeCRUDMVC.Models.Employee
+
+    @{
+        ViewBag.Title = "Delete Employee";
+    }
+
+    <h2>Delete Employee</h2>
+
+    <h4>Are you sure you want to delete this employee?</h4>
+
+    <div>
+        <strong>Name:</strong> @Model.Name <br />
+        <strong>Designation:</strong> @Model.Designation <br />
+        <strong>Department:</strong> @Model.Department <br />
+        <strong>Salary:</strong> @Model.Salary.ToString("c")
+    </div>
+
+    @using (Html.BeginForm("DeleteConfirmed", "Employees", new { id = Model.EmployeeId }))
+    {
+        @Html.AntiForgeryToken()
+        <br />
+        <button type="submit" class="btn btn-danger">Delete</button>
+        @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-secondary" })
+    }*@
+
+@model EmployeeCRUDMVC.Models.Employee
+
+@{
+    ViewBag.Title = "Delete Employee";
+}
+
+<h2>Delete Employee</h2>
+
+<h4>Are you sure you want to delete this employee?</h4>
+
+<div>
+    <strong>Name:</strong> @Model.Name <br />
+    <strong>Designation:</strong> @Model.Designation <br />
+    <strong>Department:</strong> @Model.Department <br />
+    <strong>Salary:</strong> @Model.Salary.ToString("c")
+</div>
+
+@using (Html.BeginForm("Delete", "Employees", new { id = Model.EmployeeId }, FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <br />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-secondary" })
+}

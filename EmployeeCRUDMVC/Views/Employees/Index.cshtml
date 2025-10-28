@@ -1,0 +1,55 @@
+﻿@model IEnumerable<EmployeeCRUDMVC.Models.Employee>
+
+@{
+    ViewBag.Title = "Employees";
+}
+
+<style>
+    body {
+        background: url('/content/images/bg.jpg') no-repeat center center fixed;
+        background-size: cover;
+        min-height: 100vh;
+    }
+
+    .table-box {
+        background-color: rgba(255,255,255,0.9);
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        width: 80%;
+        margin: 50px auto;
+    }
+</style>
+
+<div class="table-box">
+    <h2 class="text-center text-primary mb-3">Employee List</h2>
+
+    @Html.ActionLink("Add New Employee", "Create", null, new { @class = "btn btn-success mb-3" })
+
+    <table class="table table-hover">
+        <thead class="table-primary">
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.First().Name)</th>
+                <th>@Html.DisplayNameFor(model => model.First().Designation)</th>
+                <th>@Html.DisplayNameFor(model => model.First().Department)</th>
+                <th>@Html.DisplayNameFor(model => model.First().Salary)</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.Designation</td>
+                    <td>@item.Department</td>
+                    <td>@item.Salary.ToString("c")</td>
+                    <td>
+                        @Html.ActionLink("Edit", "Edit", new { id = item.EmployeeId }, new { @class = "btn btn-primary btn-sm" }) |
+                        @Html.ActionLink("Delete", "Delete", new { id = item.EmployeeId }, new { @class = "btn btn-danger btn-sm" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
